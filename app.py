@@ -202,6 +202,25 @@ def curves(h, rx, ttl):
 
 def models_page():
     title("Model comparison")
+
+    md("<h2>Final test-set evaluation</h2>")
+    md('<div class="info">Source: <b>Recorded independent test-set results from the project report.</b></div>')
+
+    test_results = pd.DataFrame({
+        "Model": ["Random Forest", "CNN", "Tuned Decision Tree"],
+        "Test Accuracy": [80.97, 73.89, 52.72],
+        "Macro Precision": [83.04, 76.87, 45.25],
+        "Macro Recall": [72.50, 71.56, 47.84],
+        "Macro F1": [74.61, 68.86, 45.45]
+    })
+
+    grouped(test_results)
+
+    md("<h2>Detailed test results (%)</h2>")
+    st.dataframe(test_results, hide_index=True, use_container_width=True)
+
+    md("<h2>Training and validation results</h2>")
+
     comp, hist, tune = (read_csv(n) for n in ("model_training_comparison.csv", "cnn_training_history.csv", "decision_tree_tuning_results.csv"))
     if comp is not None:
         md('<div class="info">Source: <b>Computed results (exported file)</b>.</div>'); grouped(comp)
