@@ -61,6 +61,13 @@ st.markdown(f"<style>{CSS}</style>", unsafe_allow_html=True)
 
 @st.cache_resource(show_spinner="Loading trained models…")
 def get_registry():
+    rf = ROOT / "models" / "random_forest.pkl"
+    if not rf.exists():
+        with rf.open("wb") as out:
+            for part in ("rf_part_aa", "rf_part_ab"):
+                with (ROOT / "models" / part).open("rb") as src:
+                    import shutil
+                    shutil.copyfileobj(src, out)
     return registry.load()
 reg = get_registry()
 
