@@ -68,7 +68,10 @@ def get_registry():
                 with (ROOT / "models" / part).open("rb") as src:
                     import shutil
                     shutil.copyfileobj(src, out)
-    return registry.load()
+    loaded = registry.load()
+    print("MODEL STATUS:", loaded.status(), flush=True)
+    print("MODEL ERRORS:", loaded.errors, flush=True)
+    return loaded
 reg = get_registry()
 
 def md(s): st.markdown(s, unsafe_allow_html=True)
