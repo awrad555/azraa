@@ -215,15 +215,58 @@ def models_page():
         notice("Validation metrics, training time, confusion matrices and learning curves appear once the exported CSVs are placed in data/metrics/.")
 
 def dataset():
+    import pandas as pd
+
     title("Dataset explorer")
-    md('<div class="stats"><div class="stat"><b>54,305</b>original images</div><div class="stat"><b>—</b>after duplicate removal</div><div class="stat"><b>38</b>classes</div></div>'
-       '<p class="mono" style="margin-top:1.5rem">Split: 70% train · 15% validation · 15% test</p>')
-    notice("The cleaned image count and per-class counts come from the training script’s log (images: … after duplicate removal) or your notebook.")
+
+    folder = ROOT / "data" / "dataset"
+
+    train = pd.read_csv(folder / "train_data.csv")
+    val = pd.read_csv(folder / "validation_data.csv")
+    test = pd.read_csv(folder / "test_data.csv")
+
+    df = pd.concat([train, val, test], ignore_index=True)
+    total = len(df)
+
+    md(f'<div class="stats"><div class="stat"><b>54,305</b>original images</div><div class="stat"><b>{total:,}</b>after duplicate removal</div><div class="stat"><b>{df["class_name"].nunique()}</b>classes</div></div>')
+
+    md(f'<p class="mono">{54305-total} duplicate images removed.</p>')
+
+    md("<h2>Dataset split</h2>")
+
+    table(["Split", "Images", "Percentage"], [
+        ["Training", f"{len(train):,}", "70%"],
+        ["Validation", f"{len(val):,}", "15%"],
+        ["Testing", f"{len(test):,}", "15%"]
+    ])
+
+    md("<h2>Image distribution by class</h2>")
+
+    counts = df["class_name"].value_counts()
+    st.bar_chart(counts)
+
+    md("<h2>Class distribution details</h2>")
+
+    distribution = pd.DataFrame({
+        "Training": train["class_name"].value_counts(),
+        "Validation": val["class_name"].value_counts(),
+        "Testing": test["class_name"].value_counts()
+    }).fillna(0).astype(int)
+
+    distribution["Total"] = distribution.sum(axis=1)
+
+    st.dataframe(distribution, use_container_width=True)
+
     if reg.classes:
-        cl = [inference.pretty(c) for c in reg.classes]; by = {}
-        for x in cl: by.setdefault(x["plant"], [0, 0])[0 if x["healthy"] else 1] += 1
+        cl = [inference.pretty(c) for c in reg.classes]
+        by = {}
+        for x in cl:
+            by.setdefault(x["plant"], [0, 0])[0 if x["healthy"] else 1] += 1
+
         md(f'<h2>Classes by plant</h2><p class="mono">{len(cl)} classes from the label encoder · {sum(x["healthy"] for x in cl)} healthy · {sum(not x["healthy"] for x in cl)} diseased</p>')
+
         table(["Plant", "Healthy", "Diseased"], [[esc(p), v[0], v[1]] for p, v in by.items()])
+
 
 def library():
     title("Disease library")
