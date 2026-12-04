@@ -4,3 +4,6 @@ __pycache__/
 .DS_Store
 .env
 models/random_forest.pkl
+
+.venv_test/
+.venv/
