@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ازرع — Plant Health Intelligence</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23173D2D' stroke-width='1.6'%3E%3Cpath d='M4 22C4 11 11 4 22 4c0 11-7 18-18 18Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Mono&family=Instrument+Serif&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--forest:#173D2D;--olive:#8B9A6E;--ivory:#F7F7F0;--stone:#E6E8DF;--ink:#202520;--muted:#687268;--line:#D6DCD1;--warn:#B86B4B;--serif:"Instrument Serif",Georgia,serif;--sans:Manrope,system-ui,sans-serif;--mono:"IBM Plex Mono",monospace}
+*{box-sizing:border-box}html{scroll-padding-top:5rem}
+body{margin:0;background:var(--ivory);color:var(--ink);font:400 1rem/1.65 var(--sans);overflow-x:hidden}
+a{color:inherit}:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:1.5rem}
+header{position:sticky;top:0;z-index:5;background:rgba(247,247,240,.94);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:4rem}
+.brand{display:flex;gap:.6rem;align-items:center;text-decoration:none}
+.brand b{font:700 1.7rem/1 Amiri,serif;color:var(--forest)}.brand small{color:var(--muted);font-size:.78rem}
+nav{display:flex;gap:1.4rem;font-size:.88rem}nav a{text-decoration:none;color:var(--muted);padding:.5rem 0;border-bottom:1px solid transparent}
+nav a:hover,nav a[aria-current]{color:var(--forest);border-color:var(--forest)}
+#menu{display:none;background:none;border:1px solid var(--line);padding:.6rem .9rem;font:inherit;color:var(--forest)}
+main{min-height:70vh;padding:3.5rem 0 5rem}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0;color:var(--forest)}
+h1{font-size:clamp(2.8rem,7vw,5.6rem)}h2{font-size:clamp(1.9rem,3.5vw,2.8rem);margin-bottom:1rem}h3{font-size:1.4rem}
+.mono{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.lede{color:var(--muted);max-width:34rem;font-size:1.08rem}
+.btn{display:inline-block;background:var(--forest);color:var(--ivory);border:0;padding:.9rem 1.5rem;font:500 .95rem var(--sans);text-decoration:none;cursor:pointer;border-radius:2px;transition:background .2s}
+.btn:hover{background:#0f2b20}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:none;color:var(--forest);border:1px solid var(--forest)}
+.rule{border-top:1px solid var(--line);margin:3.5rem 0}
+.leaf{background:var(--forest);aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:2px}
+.leaf svg{position:absolute;inset:0;width:100%;height:100%}
+.leaf .cap{position:absolute;left:1rem;bottom:.8rem;color:#cfd8c3}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));border-top:1px solid var(--ink)}
+.stat{padding:1.2rem 1rem 0 0}.stat b{display:block;font:400 3.2rem/1 var(--serif);color:var(--forest)}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{text-align:left;padding:.7rem .6rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 .78rem var(--mono);color:var(--muted)}.scroll{overflow-x:auto}
+.drop{border:1px dashed var(--olive);background:var(--stone);min-height:20rem;display:grid;place-items:center;text-align:center;padding:1.5rem;cursor:pointer;border-radius:2px;transition:background .2s}
+.drop.on{background:#dde2d1}.drop img{max-width:100%;max-height:22rem;display:block}
+.opt{display:block;border:1px solid var(--line);padding:.9rem 1rem;margin-bottom:.6rem;cursor:pointer;border-radius:2px}
+.opt:has(input:checked){border-color:var(--forest);background:#fff}.opt input{margin-right:.6rem;accent-color:var(--forest)}
+.opt span{display:block;color:var(--muted);font-size:.85rem;margin-left:1.5rem}
+.bar{height:6px;background:var(--stone);margin:.25rem 0 .9rem}.bar i{display:block;height:100%;background:var(--forest);transition:width .3s}
+.note{border-left:3px solid var(--warn);padding:.6rem 1rem;background:#f3e9e2;margin:1rem 0}
+.info{border-left:3px solid var(--olive);padding:.6rem 1rem;background:var(--stone);margin:1rem 0}
+input[type=search],select{font:inherit;padding:.7rem .8rem;border:1px solid var(--line);background:#fff;border-radius:2px;max-width:100%}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0;border-top:1px solid var(--ink)}
+.lib article{padding:1rem 1rem 1.2rem 0;border-bottom:1px solid var(--line)}
+.ok{color:var(--forest)}.no{color:var(--warn)}
+footer{border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.85rem}
+.sr{position:absolute;left:-9999px}
+@media(max-width:900px){.g>*{grid-column:1/-1!important}nav{display:none;position:absolute;top:4rem;left:0;right:0;background:var(--ivory);flex-direction:column;padding:1rem 1.25rem;border-bottom:1px solid var(--line)}nav.open{display:flex}#menu{display:block}.leaf{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;z-index:9;background:#fff;padding:.6rem 1rem;border:1px solid var(--forest)}
+.drop:focus-within{outline:2px solid var(--forest);outline-offset:3px}
+.tag{display:block;width:fit-content;font:500 .72rem var(--mono);color:var(--forest);border-bottom:1px solid var(--olive);margin:.25rem 0 .2rem 1.5rem;font-style:normal}
+.opt:has(input:disabled){opacity:.55;cursor:not-allowed}
+.mb{display:grid;grid-template-columns:minmax(6rem,11rem) 1fr 4.5rem;gap:.8rem;align-items:center;margin:.3rem 0;font-size:.88rem}.mb .bar{margin:0}
+</style></head><body>
+<a class="skip" href="#app">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="#/">
+<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#173D2D" stroke-width="1.4" aria-hidden="true"><path d="M4 22C4 11 11 4 22 4c0 11-7 18-18 18Z"/><path d="M4 22 16 10M11 15h5M9 18h3"/></svg>
+<b>ازرع</b><small>Plant Health Intelligence</small></a>
+<button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Primary"></nav></div></header>
+<main><div class="wrap" id="app" tabindex="-1"></div></main>
+<footer><div class="wrap">ازرع — CS435 Machine Learning academic project. Predictions are experimental and not definitive agricultural diagnoses. Uploaded images are processed in memory and not stored.</div></footer>
+<script>
+const API=(window.AZRAA_API||"")+"/api",$=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=x=>(x*100).toFixed(1)+"%";
+const PAGES=[["","Home"],["analysis","Plant Analysis"],["models","Model Comparison"],["dataset","Dataset Explorer"],["library","Disease Library"],["research","Research"],["about","About"]];
+const get=async p=>{const r=await fetch(API+p);if(!r.ok)throw new Error((await r.json().catch(()=>({}))).detail||r.statusText);return r.json()};
+const unavailable=m=>`<div class="note"><b>Not available yet.</b> ${esc(m)}</div>`;
+const VEIN=`<svg viewBox="0 0 400 500" fill="none" stroke="#8B9A6E" stroke-width="1" role="img" aria-label="Line drawing of a leaf with branching veins"><path d="M200 480C60 380 40 180 200 30c160 150 140 350 0 450Z" stroke-width="1.6"/><path d="M200 480V60"/>${[1,2,3,4,5,6,7].map(t=>{const y0=450-t*52,y1=y0-38,w=.8*112*Math.sin(Math.PI*(480-y1)/450);return `<path d="M200 ${y0}Q${200-w*.6} ${y1+8} ${200-w} ${y1}M200 ${y0}Q${200+w*.6} ${y1+8} ${200+w} ${y1}"/>`}).join("")}</svg>`;
+let PREVIEW="";
+const R={};
+R[""]=()=>`<div class="g"><div style="grid-column:1/7;align-self:center"><p class="mono">PLANT SCIENCE / 01</p><h1>A closer look at plant health.</h1><p class="lede" style="margin:1.5rem 0 2rem">Understand plant conditions through image-based classification, backed by machine learning and botanical research.</p><a class="btn" href="#/analysis">Analyze a plant</a> &nbsp; <a href="#/research">Explore the research</a></div>
+<div style="grid-column:8/13"><div class="leaf">${VEIN}</div><p class="mono" style="margin:.6rem 0 0">Illustration. Dataset photographs appear in the Explorer once samples are added.</p></div></div>
+<div class="stats" style="margin-top:4rem"><div class="stat"><b>54,305</b>original dataset images<br><span class="mono">before duplicate removal</span></div><div class="stat"><b>38</b>classification categories</div><div class="stat"><b>03</b>machine learning models</div></div>
+<div class="g" style="margin-top:5rem"><h2 style="grid-column:1/5">From leaf to prediction</h2><ol style="grid-column:6/13;margin:0;padding:0;list-style:none">
+<li style="padding:1rem 0;border-bottom:1px solid var(--line)"><b>Upload a leaf image.</b><br><span class="lede">JPEG or PNG, one leaf, well lit.</span></li><li style="padding:1rem 0;border-bottom:1px solid var(--line)"><b>Select a classification model.</b><br><span class="lede">Random Forest, CNN, tuned Decision Tree, or all three.</span></li><li style="padding:1rem 0"><b>Explore the prediction.</b><br><span class="lede">Top three classes, scores, and inference time. <a href="#/models">See how the models compare.</a></span></li></ol></div>`;
+
+R.analysis=()=>`<div class="g"><div style="grid-column:1/8"><h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Plant analysis</h1><p class="lede">Use a clear, well-lit image of a single leaf.</p>
+<label class="drop" id="drop" for="file"><span id="dz"><b>Drop an image here</b><br>or browse JPEG / PNG files (max 8 MB)</span></label><input id="file" class="sr" type="file" accept="image/jpeg,image/png">
+<p id="err" class="no" role="alert"></p><p><button class="btn ghost" id="rm" hidden>Remove image</button></p></div>
+<div style="grid-column:9/13"><h3>Model</h3><fieldset style="border:0;padding:0;margin:1rem 0" id="mods"></fieldset><button class="btn" id="go" disabled>Analyze image</button><p id="st" class="mono" style="margin-top:.8rem"></p></div></div><div id="out" aria-live="polite"></div>`;
+const OPTS=[["random_forest","Random Forest","Ensemble of decision trees on HOG and colour-histogram features."],["cnn","Convolutional Neural Network","Learns features directly from 128×128 pixels."],["decision_tree","Tuned Decision Tree","Single interpretable tree, hyperparameter-tuned."],["compare","Compare All Models","Runs all three on the same image."]];
+function analysisInit(){let file=null,last=null,ready=false;const $f=$("#file");
+get("/health").then(h=>{ready=h.inference_ready;const av=k=>k==="compare"?h.inference_ready:h.models[k].available,first=OPTS.findIndex(o=>av(o[0]));if(file)$("#go").disabled=!ready;
+$("#mods").innerHTML='<legend class="sr">Choose a model</legend>'+OPTS.map(([k,n,d],i)=>`<label class="opt"><input type="radio" name="m" value="${k}" ${i===first?"checked":""} ${av(k)?"":"disabled"}> ${n}${k==="random_forest"?'<em class="tag">Recommended: highest recorded test accuracy</em>':""}<span>${d}${av(k)?"":` <i class="no">Unavailable: ${esc(k==="compare"?"no model loaded":h.models[k].error)}</i>`}</span></label>`).join("");
+if(!h.inference_ready)$("#out").innerHTML=unavailable("Place the trained model files in the models/ folder and restart the server. No predictions are generated without them.")}).catch(e=>$("#out").innerHTML=unavailable("Backend unreachable: "+e.message));
+const set=f=>{$("#err").textContent="";if(!f)return;if(!/^image\/(jpeg|png)$/.test(f.type))return $("#err").textContent="Use a JPEG or PNG image.";if(f.size>8*1048576)return $("#err").textContent="Image is larger than 8 MB.";file=f;PREVIEW=URL.createObjectURL(f);$("#dz").innerHTML=`<img alt="Selected leaf preview" src="${PREVIEW}">`;$("#go").disabled=!ready;$("#rm").hidden=false};
+$f.onchange=()=>set($f.files[0]);const d=$("#drop");["dragover","dragenter"].forEach(e=>d.addEventListener(e,x=>{x.preventDefault();d.classList.add("on")}));["dragleave","drop"].forEach(e=>d.addEventListener(e,x=>{x.preventDefault();d.classList.remove("on")}));d.addEventListener("drop",x=>set(x.dataTransfer.files[0]));
+$("#rm").onclick=()=>{file=null;$f.value="";$("#dz").innerHTML="<b>Drop an image here</b><br>or browse JPEG / PNG files (max 8 MB)";$("#go").disabled=true;$("#rm").hidden=true;$("#out").innerHTML=""};
+$("#go").onclick=async()=>{const m=document.querySelector("input[name=m]:checked").value,fd=new FormData();fd.append("file",file);$("#go").disabled=true;$("#st").textContent=m==="compare"?"Running three models on the image…":"Running inference…";
+try{if(m!=="compare")fd.append("model",m);const r=await fetch(API+(m==="compare"?"/compare":"/predict"),{method:"POST",body:fd});const j=await r.json();if(!r.ok)throw new Error(j.detail);last=m==="compare"?j:{results:[j]};$("#out").innerHTML=show(last,m);$("#dl").onclick=()=>dl(last)}catch(e){$("#out").innerHTML=unavailable(e.message)}$("#st").textContent="";$("#go").disabled=false}}
+const row=r=>`<h3 style="margin-top:2rem">${esc(r.model_name)}</h3><p><b>${esc(r.prediction.plant)}</b> — ${esc(r.prediction.condition)} <span class="mono">score ${pct(r.score)} · ${r.inference_ms} ms</span></p>${r.top3.map(t=>`<div>${esc(t.plant)} — ${esc(t.condition)} <span class="mono">${pct(t.score)}</span></div><div class="bar"><i style="width:${t.score*100}%"></i></div>`).join("")}${r.low_score?`<div class="note">Low prediction score. This image may differ from the training data; treat the result with caution.</div>`:""}`;
+const agree=(rs,r)=>rs.length<2?"—":rs.filter(x=>x.prediction.raw===r.prediction.raw).length>1?"Matches another model":"Differs from the others";
+function show(j,m){const rs=j.results;let h=`<div class="rule"></div><h2>Results</h2><p class="info">The score is the model's output probability, not a scientifically validated confidence.</p><img alt="Analysed leaf image" src="${PREVIEW}" style="max-width:220px;max-height:220px;display:block;margin:1rem 0">`;
+if(m==="compare")h+=`<div class="scroll"><table><caption class="sr">Model comparison on the same image</caption><tr><th>Model</th><th>Predicted class</th><th>Score</th><th>Time</th><th>Agreement</th></tr>${rs.map(r=>`<tr><td>${esc(r.model_name)}</td><td>${esc(r.prediction.plant)} — ${esc(r.prediction.condition)}</td><td class="mono">${pct(r.score)}</td><td class="mono">${r.inference_ms} ms</td><td class="${agree(rs,r).startsWith("D")?"no":"ok"}">${agree(rs,r)}</td></tr>`).join("")}</table></div><p class="${j.all_agree?"ok":"no"}">${rs.length<2?"Only one model is available, so there is nothing to compare.":j.all_agree?"All available models predict the same class.":"The models disagree on the predicted class."}</p>`+Object.entries(j.unavailable).map(([k,v])=>unavailable(v)).join("");
+h+=rs.map(row).join("")+`<p style="margin-top:2rem"><button class="btn" id="dl">Download analysis summary</button> &nbsp; <a href="#/models">View model comparison</a></p><p class="mono">Experimental output; not a definitive agricultural diagnosis.</p>`;return h}
+function dl(j){const t=["Azra'a analysis summary",new Date().toISOString(),"",...j.results.map(r=>`${r.model_name}: ${r.prediction.plant} / ${r.prediction.condition} | score ${pct(r.score)} | ${r.inference_ms} ms\n  Top 3: ${r.top3.map(x=>`${x.plant} / ${x.condition} ${pct(x.score)}`).join("; ")}`),"","Scores are model output probabilities, not validated confidence. Experimental."].join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="azraa-analysis.txt";a.click()}
+
+R.models=()=>`<h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Model comparison</h1><div id="mx" style="margin-top:2rem">Loading…</div>`;
+const fmt=v=>{const x=parseFloat(v);return Number.isFinite(x)&&String(v).length>8?x.toFixed(4):v};
+const num=v=>{const x=parseFloat(v);return Number.isFinite(x)?x:null};
+const PAL=["#173D2D","#8B9A6E","#B86B4B","#687268","#202520"];
+function barChart(rows){const k=Object.keys(rows[0]),nm=k.find(c=>num(rows[0][c])===null)||k[0],ms=k.filter(c=>c!==nm&&/acc|f1|prec|recall/i.test(c)&&!/gap|time/i.test(c)&&rows.every(r=>num(r[c])!==null));if(!ms.length)return"";const sc=Math.max(...rows.flatMap(r=>ms.map(c=>num(r[c]))))<=1?100:1;
+return `<h2 style="margin-top:3rem">Metrics by model</h2><p class="mono">Exported values on a 0–100 scale. ${ms.map((c,j)=>`<span style="color:${PAL[j%5]}">■</span> ${esc(c)}`).join("  ")}</p><div role="img" aria-label="Grouped bars of ${ms.map(esc).join(", ")} for each model">${rows.map(r=>`<h3 style="margin:1.2rem 0 .4rem">${esc(r[nm])}</h3>${ms.map((c,j)=>`<div class="mb" title="${esc(c)}: ${esc(r[c])}"><span>${esc(c)}</span><div class="bar"><i style="width:${Math.min(100,num(r[c])*sc)}%;background:${PAL[j%5]}"></i></div><span class="mono">${(num(r[c])*sc).toFixed(2)}%</span></div>`).join("")}`).join("")}</div>`}
+function lineChart(rows,re,title){const k=Object.keys(rows[0]).filter(c=>re.test(c)&&rows.every(r=>num(r[c])!==null));if(!k.length)return"";const v=k.flatMap(c=>rows.map(r=>num(r[c]))),lo=Math.min(...v),hi=Math.max(...v),W=640,H=260,P=40,n=rows.length,x=i=>P+(n>1?i*(W-2*P)/(n-1):0),y=t=>H-P-(hi===lo?0:(t-lo)/(hi-lo)*(H-2*P));
+return `<h3 style="margin:2rem 0 .5rem">${title}</h3><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}: ${k.map(esc).join(", ")}" style="width:100%;max-width:720px;height:auto"><path d="M${P} ${P/2}V${H-P}H${W-P/2}" fill="none" stroke="#D6DCD1"/><text x="2" y="${P/2+4}" font-size="11" fill="#687268">${hi.toFixed(3)}</text><text x="2" y="${H-P}" font-size="11" fill="#687268">${lo.toFixed(3)}</text><text x="${P}" y="${H-12}" font-size="11" fill="#687268">epoch 1</text><text x="${W-P-40}" y="${H-12}" font-size="11" fill="#687268">epoch ${n}</text>${k.map((c,j)=>`<polyline fill="none" stroke="${PAL[j%5]}" stroke-width="2" points="${rows.map((r,i)=>x(i)+","+y(num(r[c]))).join(" ")}"/>${rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(num(r[c]))}" r="3" fill="${PAL[j%5]}"><title>${esc(c)}, epoch ${i+1}: ${num(r[c])}</title></circle>`).join("")}`).join("")}</svg><p class="mono">${k.map((c,j)=>`<span style="color:${PAL[j%5]}">■</span> ${esc(c)}`).join("  ")}</p>`}
+async function modelsInit(){const m=await get("/metrics");let h=`<p class="info">Source: <b>${esc(m.source)}</b>.</p>`;
+if(m.comparison){const k=Object.keys(m.comparison[0]);h+=`<div class="scroll"><table><tr>${k.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${m.comparison.map(r=>`<tr>${k.map(c=>`<td class="mono">${esc(fmt(r[c]))}</td>`).join("")}</tr>`).join("")}</table></div>`;
+if(m.cnn_history){const hk=Object.keys(m.cnn_history[0]);h+=`<h2 style="margin-top:3rem">CNN training history, all epochs</h2><div class="scroll"><table><tr>${hk.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${m.cnn_history.map(r=>`<tr>${hk.map(c=>`<td class="mono">${esc(fmt(r[c]))}</td>`).join("")}</tr>`).join("")}</table></div>`}}
+else{h+=`<p>Test accuracy from the recorded experiment (independent test set):</p>${Object.entries(m.recorded.test_accuracy).map(([n,v])=>`<div>${esc(n)} <span class="mono">${v.toFixed(2)}%</span></div><div class="bar"><i style="width:${v}%"></i></div>`).join("")}<p class="mono">Random Forest macro precision 83.04% · recall 72.50% · F1 74.61%</p>`+unavailable("Validation metrics, training time, confusion matrices and learning curves appear once the exported CSVs are placed in data/metrics/.")}
+const ch=(m.comparison?barChart(m.comparison):"")+(m.cnn_history?lineChart(m.cnn_history,/acc/i,"CNN accuracy by epoch")+lineChart(m.cnn_history,/loss/i,"CNN loss by epoch"):"");h=h.replace("</p>",x=>x+ch);$("#mx").innerHTML=h}
+
+R.dataset=()=>`<h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Dataset explorer</h1><div id="dx" style="margin-top:2rem">Loading…</div>`;
+async function datasetInit(){const [d,c]=await Promise.all([get("/dataset"),get("/classes")]);const by={};c.classes.forEach(x=>(by[x.plant]=by[x.plant]||{h:0,d:0})[x.healthy?"h":"d"]++);$("#dx").innerHTML=`<div class="stats"><div class="stat"><b>${d.original_images.toLocaleString()}</b>original images</div><div class="stat"><b>${d.cleaned_images??"—"}</b>after duplicate removal</div><div class="stat"><b>${d.num_classes}</b>classes</div></div><p class="mono" style="margin-top:1.5rem">Split: 70% train · 15% validation · 15% test</p>`+(d.cleaned_images==null?unavailable(d.note):"")+(c.available?`<h2 style="margin-top:3rem">Classes by plant</h2><p class="mono">${c.count} classes from the label encoder · ${c.classes.filter(x=>x.healthy).length} healthy · ${c.classes.filter(x=>!x.healthy).length} diseased</p><div class="scroll"><table><tr><th>Plant</th><th>Healthy</th><th>Diseased</th></tr>${Object.entries(by).map(([p,v])=>`<tr><td>${esc(p)}</td><td class="mono">${v.h}</td><td class="mono">${v.d}</td></tr>`).join("")}</table></div>`:"")}
+
+R.library=()=>`<h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Disease library</h1><p style="margin:1.5rem 0"><label class="sr" for="q">Search</label><input id="q" type="search" placeholder="Search plant or condition"> <label class="sr" for="f">Filter</label><select id="f"><option value="">All</option><option value="h">Healthy</option><option value="d">Diseased</option></select></p><div id="lx"></div>`;
+async function libraryInit(){const c=await get("/classes");if(!c.available)return $("#lx").innerHTML=unavailable("Class names are read from label_encoder.pkl, which is not loaded.");
+const draw=()=>{const q=$("#q").value.toLowerCase(),f=$("#f").value,l=c.classes.filter(x=>(x.plant+" "+x.condition).toLowerCase().includes(q)&&(!f||(f==="h")===x.healthy));$("#lx").innerHTML=`<p class="mono">${l.length} of ${c.count} categories</p><div class="lib">${l.map(x=>`<article><h3>${esc(x.plant)}</h3><p style="margin:.3rem 0" class="${x.healthy?"ok":""}">${esc(x.condition)}</p><span class="mono">${x.healthy?"healthy":"disease class"} · ${c.classes.filter(y=>y.plant===x.plant).length-1} related categories</span></article>`).join("")}</div>`};$("#q").oninput=draw;$("#f").onchange=draw;draw()}
+
+R.research=()=>`<h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Research and methodology</h1><div class="g" style="margin-top:2rem"><div style="grid-column:1/6"><h2>Pipeline</h2><p class="mono">Image → Preprocessing → HOG + colour features or CNN → Classification → Prediction</p></div><div style="grid-column:7/13">
+<h3>Classical models</h3><p>The image is converted to RGB, resized to 64×64 (bilinear) and scaled to 0–1. A 324-value HOG descriptor (9 orientations, 16×16 cells, 2×2 blocks, L2-Hys) is joined with 16-bin histograms for each colour channel, giving 372 features for the Decision Tree and Random Forest.</p>
+<h3 style="margin-top:1.5rem">Deep learning</h3><p>The CNN receives the 128×128 RGB image scaled to 0–1 and learns its own features, with no hand-built descriptors.</p>
+<h3 style="margin-top:1.5rem">Evaluation</h3><p>Data were split 70/15/15 into training, validation and independent test sets. Models are judged on test accuracy and macro precision, recall and F1, never training accuracy alone.</p>
+<h3 style="margin-top:1.5rem">Limitations</h3><p>PlantVillage images are lab-style photographs on plain backgrounds. Field images may behave differently, and the system has no validated out-of-distribution detection.</p></div></div>`;
+R.about=()=>`<h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">About the project</h1><p class="lede" style="margin-top:1.5rem">Plant Disease Classification Using Machine Learning and Deep Learning — CS435, Machine Learning. An academic research project using the PlantVillage dataset.</p><div id="ab"></div>`;
+async function aboutInit(){try{const t=await (await fetch("credits.json")).json();$("#ab").innerHTML=`<h3 style="margin-top:2rem">Team</h3>${t.team.map(n=>`<div>${esc(n)}</div>`).join("")}`}catch{$("#ab").innerHTML=`<div class="info" style="margin-top:2rem">Team names are read from <code>frontend/credits.json</code> (<code>{"team":["Name"]}</code>). They were not available from the notebook, so none are shown.</div>`}}
+
+const INIT={analysis:analysisInit,models:modelsInit,dataset:datasetInit,library:libraryInit,about:aboutInit};
+function route(){const p=location.hash.replace(/^#\/?/,"");const k=R[p]?p:"";$("#app").innerHTML=R[k]();$("#nav").innerHTML=PAGES.map(([h,n])=>`<a href="#/${h}" ${h===k?'aria-current="page"':""}>${n}</a>`).join("");$("#nav").classList.remove("open");document.title=(k?PAGES.find(x=>x[0]===k)[1]+" — ":"")+"ازرع";window.scrollTo(0,0);INIT[k]&&Promise.resolve().then(INIT[k]).catch(e=>{const t=document.querySelector("#out,#mx,#dx,#lx,#ab");t&&(t.innerHTML=unavailable(e.message))})}
+$("#menu").onclick=()=>{const o=$("#nav").classList.toggle("open");$("#menu").setAttribute("aria-expanded",o)};
+addEventListener("hashchange",route);route();
+</script></body></html>
